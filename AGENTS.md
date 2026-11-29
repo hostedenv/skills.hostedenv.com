@@ -27,7 +27,13 @@ Do **not** add a root `SKILL.md` — it shadows discovery of `skills/`.
 ## Install locally while authoring
 
 ```bash
+# Hostedenv CLI (preferred for end users)
+hostedenv skills setup artifacts
+
+# Direct skills CLI
 npx skills add ./skills/hostedenv-artifacts -g --yes
-# or from GitHub after push:
 npx skills add hostedenv/skills.hostedenv.com --skill hostedenv-artifacts -g
 ```
+
+When the Hostedenv CLI catalog (`internal/skills/catalog.go`) gains a skill,
+add a matching entry there so `hostedenv skills list|install` stays in sync.

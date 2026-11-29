@@ -20,23 +20,33 @@ This skill talks to the Hostedenv control-plane API. It is unrelated to the in-a
 
 ## Prerequisites
 
-1. Base URL: `HOSTEDENV_API_URL` or default `https://hostedenv.com`.
-2. Bearer token: `HOSTEDENV_TOKEN` (user session/JWT or user API key). For org-owned artifacts, a user token with org membership **or** an organization API key is required.
-3. Never print or commit the token. Prefer env vars over pasting secrets into chat.
+Preferred setup (Hostedenv CLI):
 
 ```bash
-export HOSTEDENV_API_URL=https://hostedenv.com
-export HOSTEDENV_TOKEN='…'
+hostedenv login
+hostedenv skills setup artifacts
+# optional shell exports for the current session:
+eval "$(hostedenv skills env)"
 ```
 
-Helper:
+Auth resolution order for API calls:
+
+1. `HOSTEDENV_TOKEN` (and optional `HOSTEDENV_API_URL`)
+2. Else read `token` / implied API URL from `~/.config/hostedenv/credentials.json` and `config.json` written by `hostedenv login` (override dir with `HOSTEDENV_CONFIG_DIR`)
+3. Else ask the user to run `hostedenv login` + `hostedenv skills setup artifacts`
+
+Never print or commit the token. Prefer CLI credentials or env vars over pasting secrets into chat.
+
+Helper once token is available:
 
 ```bash
 API="${HOSTEDENV_API_URL:-https://hostedenv.com}"
-auth=(-H "Authorization: Bearer $HOSTEDENV_TOKEN" -H "Content-Type: application/json")
+# if HOSTEDENV_TOKEN unset, load from CLI credentials:
+TOKEN="${HOSTEDENV_TOKEN:-$(python3 -c 'import json,os,pathlib; p=pathlib.Path(os.environ.get("HOSTEDENV_CONFIG_DIR", pathlib.Path.home()/".config/hostedenv"))/"credentials.json"; print(json.load(open(p))["token"])')}"
+auth=(-H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json")
 ```
 
-For the full endpoint table and payloads, read `reference/api.md`.
+For org-owned artifacts, the token must belong to an org member (or an organization API key). For the full endpoint table and payloads, read `reference/api.md`.
 
 ## Ownership rules (v1)
 

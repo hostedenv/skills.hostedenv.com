@@ -6,22 +6,27 @@ Public **Agent Skills** catalog for [Hostedenv](https://hostedenv.com) — packa
 
 ## Install
 
+### Via Hostedenv CLI (recommended)
+
 ```bash
-# List skills in this repo
-npx skills add hostedenv/skills.hostedenv.com --list
-
-# Install Artifacts management (global)
-npx skills add hostedenv/skills.hostedenv.com --skill hostedenv-artifacts -g
-
-# Or all skills in the catalog
-npx skills add hostedenv/skills.hostedenv.com --all -g
+hostedenv login
+hostedenv skills setup artifacts
+hostedenv skills doctor
 ```
 
-Then set credentials for API calls:
+`setup` installs the skill and points agents at your CLI session
+(`~/.config/hostedenv/credentials.json`). Optional shell exports:
 
 ```bash
-export HOSTEDENV_API_URL=https://hostedenv.com   # optional; this is the default
-export HOSTEDENV_TOKEN='your-bearer-or-api-key'
+eval "$(hostedenv skills env)"
+```
+
+### Via npx skills
+
+```bash
+npx skills add hostedenv/skills.hostedenv.com --list
+npx skills add hostedenv/skills.hostedenv.com --skill hostedenv-artifacts -g
+npx skills add hostedenv/skills.hostedenv.com --all -g
 ```
 
 Ask your agent things like: *“cria um artifact pessoal na Hostedenv chamado Release notes”* or *“lista meus artifacts e publica o X como unlisted”*.
