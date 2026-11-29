@@ -1,41 +1,34 @@
 # skills.hostedenv.com
 
-Public **Agent Skills** catalog for [Hostedenv](https://hostedenv.com) — packages you install into Cursor, Claude Code, Codex, and other agents via [`npx skills`](https://skills.sh/).
+Canonical **SKILL.md** catalog for Hostedenv — source templates that get
+configured into a customer organization through the **Skills** feature, backed
+by the **Artifacts** resource.
 
-> **Not** the in-product **Skills** feature (AI Registry) inside Hostedenv. That product stores org-governed skill records for your workspace. This repository is the open catalog of reusable agent playbooks we share with users and customers.
+> This is **not** a replacement for the in-product Skills UI/API, and it is
+> **not** installed via `npx skills` for Hostedenv control-plane use. Use the
+> Hostedenv CLI to configure templates into your org.
 
-## Install
-
-### Via Hostedenv CLI (recommended)
+## Configure into an organization
 
 ```bash
 hostedenv login
-hostedenv skills setup artifacts
-hostedenv skills doctor
+hostedenv org use acme
+
+# Creates/updates:
+#   Artifact  skill-hostedenv-artifacts  (org-owned package)
+#   Skill     hostedenv-artifacts        (AI Registry, content from this repo)
+hostedenv skill configure artifacts
+hostedenv skill get hostedenv-artifacts
+hostedenv artifact get skill-hostedenv-artifacts
 ```
 
-`setup` installs the skill and points agents at your CLI session
-(`~/.config/hostedenv/credentials.json`). Optional shell exports:
-
-```bash
-eval "$(hostedenv skills env)"
-```
-
-### Via npx skills
-
-```bash
-npx skills add hostedenv/skills.hostedenv.com --list
-npx skills add hostedenv/skills.hostedenv.com --skill hostedenv-artifacts -g
-npx skills add hostedenv/skills.hostedenv.com --all -g
-```
-
-Ask your agent things like: *“cria um artifact pessoal na Hostedenv chamado Release notes”* or *“lista meus artifacts e publica o X como unlisted”*.
+Agents and humans then use the org Skill (and Artifacts API) under that tenant.
 
 ## Catalog
 
-| Skill | Description |
-|-------|-------------|
-| [`hostedenv-artifacts`](./skills/hostedenv-artifacts/) | Create, list, update, publish, and delete Hostedenv Artifacts (personal XOR org) via the HTTP API |
+| Template | Artifact slug | Skill slug | Description |
+|----------|---------------|------------|-------------|
+| [`hostedenv-artifacts`](./skills/hostedenv-artifacts/) | `skill-hostedenv-artifacts` | `hostedenv-artifacts` | Manage Hostedenv Artifacts via the control-plane API |
 
 ## Layout
 
@@ -50,9 +43,10 @@ See [AGENTS.md](./AGENTS.md) for authoring conventions.
 
 ## Related
 
-- Product: [hostedenv.com/artifacts](https://hostedenv.com/artifacts)
-- Control plane: [hostedenv/hostedenv.com](https://github.com/hostedenv/hostedenv.com)
+- Product Artifacts: [hostedenv.com/artifacts](https://hostedenv.com/artifacts)
+- Product Skills: [hostedenv.com/ai/skills](https://hostedenv.com/ai/skills)
 - CLI: [hostedenv/cli.hostedenv.com](https://github.com/hostedenv/cli.hostedenv.com)
+- Control plane: [hostedenv/hostedenv.com](https://github.com/hostedenv/hostedenv.com)
 
 ## License
 
