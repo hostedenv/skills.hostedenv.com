@@ -17,20 +17,18 @@ metadata:
 Manage **Hostedenv Artifacts** — first-class shareable objects. Every artifact
 has an `ownerUserId`. Optionally attach an `organizationId` and/or `teamId`.
 
-Install this skill with:
+Install this skill into your agents with:
 
 ```bash
-hostedenv artifacts configure                         # personal (Artifact only)
-hostedenv artifacts configure --org <org>             # + AI Registry Skill
-hostedenv artifacts configure --org <org> --team <team>
+npx skills add hostedenv/skills.hostedenv.com
 ```
 
 ## Prerequisites
 
 ```bash
 hostedenv login
-hostedenv artifacts configure
-# or: hostedenv artifacts configure --org <org>
+# optional: export an API key for non-interactive agents
+export HOSTEDENV_TOKEN='ak_…'
 ```
 
 Auth for API calls: Bearer token from the Hostedenv session (`hostedenv login`)

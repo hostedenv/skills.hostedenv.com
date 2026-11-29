@@ -1,19 +1,12 @@
-# Authoring Hostedenv skill templates
+# Authoring Hostedenv agent skills
 
-Install a catalog template with:
+This repository is a **public skills package** for `npx skills`.
+
+## Install (for users)
 
 ```bash
-hostedenv artifacts configure              # personal
-hostedenv artifacts configure --org acme   # org (+ Skill)
-hostedenv artifacts configure --org acme --team platform
+npx skills add hostedenv/skills.hostedenv.com
 ```
-
-That upserts:
-
-1. **Artifact** `skill-hostedenv-artifacts` (always)
-2. **Skill** `hostedenv-artifacts` (AI Registry body from `SKILL.md`) — only when an organization is in scope
-
-`hostedenv skill` is separate — generic AI Registry management, not catalog install.
 
 ## Layout
 
@@ -22,10 +15,8 @@ skills/<skill-name>/SKILL.md
 skills/<skill-name>/reference/
 ```
 
-When changing Artifacts template metadata (name, slugs, scopes, version,
-`ContentURL`), bump the skill `metadata.version` and keep the Hostedenv CLI
-catalog template in sync (maintainers only — that source lives outside this
-public repo).
+Each skill needs YAML frontmatter (`name`, `description`) and a clear body that
+agents can follow. Keep `reference/` for API tables and longer details.
 
 ## Public catalog rules
 
@@ -34,3 +25,4 @@ public repo).
 - Document only the public Hostedenv HTTP API (`https://hostedenv.com/api`).
 - Prefer product docs: [hostedenv.com/cli](https://hostedenv.com/cli),
   [hostedenv.com/artifacts](https://hostedenv.com/artifacts).
+- Auth examples use `HOSTEDENV_TOKEN` / Bearer — never real credentials.

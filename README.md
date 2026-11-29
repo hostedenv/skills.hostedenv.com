@@ -1,35 +1,36 @@
 # skills.hostedenv.com
 
-Canonical **SKILL.md** catalog for [Hostedenv](https://hostedenv.com) — source
-templates installed via the Hostedenv CLI into a personal, organization, or
-team scope (Artifact package + optional AI Registry Skill).
+Canonical **SKILL.md** catalog for [Hostedenv](https://hostedenv.com) — agent
+skills for the open [skills](https://skills.sh/) ecosystem (Cursor, Claude Code,
+and other compatible agents).
 
-## Install the Artifacts skill
+## Install
 
 ```bash
-hostedenv login
-
-# Personal (Artifact only — no org required)
-hostedenv artifacts configure
-
-# Organization (Artifact + AI Registry Skill)
-hostedenv artifacts configure --org acme
-
-# Organization + team
-hostedenv artifacts configure --org acme --team platform
-
-# Optional: publish the package artifact as unlisted
-hostedenv artifacts configure --publish
+npx skills add hostedenv/skills.hostedenv.com
 ```
 
-`hostedenv skill …` remains generic AI Registry CRUD; catalog install is always
-under `hostedenv artifacts configure`.
+The Skills CLI asks which agents should receive the skill (or pass
+`--agent` / `--all`).
+
+```bash
+# List skills in this repo without installing
+npx skills add hostedenv/skills.hostedenv.com --list
+
+# Install for every detected agent, non-interactive
+npx skills add hostedenv/skills.hostedenv.com --all
+
+# Update later
+npx skills update
+```
+
+Browse the ecosystem at [skills.sh](https://skills.sh/).
 
 ## Catalog
 
-| Template | Artifact slug | Skill slug | Description |
-|----------|---------------|------------|-------------|
-| [`hostedenv-artifacts`](./skills/hostedenv-artifacts/) | `skill-hostedenv-artifacts` | `hostedenv-artifacts` | Manage Hostedenv Artifacts via the control-plane API |
+| Skill | Description |
+|-------|-------------|
+| [`hostedenv-artifacts`](./skills/hostedenv-artifacts/) | Manage Hostedenv Artifacts via the control-plane API |
 
 ## Layout
 
