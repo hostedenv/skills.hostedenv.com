@@ -2,37 +2,39 @@
 name: hostedenv-artifacts
 description: >-
   Create, list, update, publish, and delete Hostedenv Artifacts via the
-  Hostedenv HTTP API (personal XOR organization ownership). Use when the user
+  Hostedenv HTTP API (personal, organization, or team scope). Use when the user
   mentions Hostedenv artifacts, publicId share links, unlisted/public
   visibility, artifact quotas, or asks the agent to create/manage files,
   HTML pages, or documents as Hostedenv Artifacts.
 metadata:
   author: hostedenv
-  version: "0.1.0"
+  version: "0.2.0"
   homepage: https://github.com/hostedenv/skills.hostedenv.com
 ---
 
 # Hostedenv Artifacts
 
-Manage **Hostedenv Artifacts** — first-class shareable objects with ownership that is either **personal** (user) or **organization** (XOR), never both.
+Manage **Hostedenv Artifacts** — first-class shareable objects. Every artifact
+has an `ownerUserId`. Optionally attach an `organizationId` and/or `teamId`.
 
-This skill is configured into an organization with:
+Install this skill with:
 
 ```bash
-hostedenv artifacts configure
+hostedenv artifacts configure                         # personal (Artifact only)
+hostedenv artifacts configure --org <org>             # + AI Registry Skill
+hostedenv artifacts configure --org <org> --team <team>
 ```
-
-That creates the org **Artifact** package and the AI Registry **Skill**.
 
 ## Prerequisites
 
 ```bash
 hostedenv login
-hostedenv org use <org>
 hostedenv artifacts configure
+# or: hostedenv artifacts configure --org <org>
 ```
 
-Auth for API calls: Bearer token from the Hostedenv session (`hostedenv login` → `~/.config/hostedenv/credentials.json`) or `HOSTEDENV_TOKEN`. Never print or commit tokens.
+Auth for API calls: Bearer token from the Hostedenv session (`hostedenv login`)
+or an API key via `HOSTEDENV_TOKEN`. Never print or commit tokens.
 
 ```bash
 API="${HOSTEDENV_API_URL:-https://hostedenv.com}"
@@ -40,17 +42,19 @@ TOKEN="${HOSTEDENV_TOKEN:?set HOSTEDENV_TOKEN or use hostedenv login credentials
 auth=(-H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json")
 ```
 
-For org-owned artifacts, the token must belong to an org member (or an organization API key). Full endpoint table: `reference/api.md`.
+For org-scoped artifacts, the token must belong to an org member (or an
+organization API key). Full endpoint table: `reference/api.md`.
 
-## Ownership rules (v1)
+## Ownership scopes
 
-| Context | Owner fields | List/create base path |
-|---------|--------------|------------------------|
+| Scope | Fields | List/create base path |
+|-------|--------|------------------------|
 | Personal | `ownerUserId` set, `organizationId` null | `$API/api/artifacts` |
-| Organization | `organizationId` set, `ownerUserId` null | `$API/api/organizations/:orgId/artifacts` |
+| Organization | `ownerUserId` + `organizationId`, `teamId` null | `$API/api/organizations/:orgId/artifacts` |
+| Team | `ownerUserId` + `organizationId` + `teamId` | same org path, body/query `teamId` |
 
-- Ask personal vs organization when unclear.
-- Never invent `orgId`.
+- Ask personal vs organization vs team when unclear.
+- Never invent `orgId` / `teamId`.
 - Org scopes: `artifacts:read`, `artifacts:write`, `artifacts:publish`, `artifacts:admin`.
 
 ## Quick workflows
@@ -68,6 +72,13 @@ curl -sS "${auth[@]}" -X POST "$API/api/artifacts" \
 ```bash
 curl -sS "${auth[@]}" -X POST "$API/api/organizations/$ORG_ID/artifacts" \
   -d '{"name":"Internal RFC","kind":"document"}'
+```
+
+### Create (organization + team)
+
+```bash
+curl -sS "${auth[@]}" -X POST "$API/api/organizations/$ORG_ID/artifacts" \
+  -d '{"name":"Squad RFC","kind":"document","teamId":"'"$TEAM_ID"'"}'
 ```
 
 ### Update / delete / versions / usage
@@ -88,7 +99,7 @@ curl -sS "$API/api/public/artifacts/$PUBLIC_ID"
 
 ## Agent behavior
 
-1. Confirm personal vs organization before create when ambiguous.
+1. Confirm personal vs organization vs team before create when ambiguous.
 2. Default `visibility=private` until asked to publish.
 3. Org publish needs `artifacts:publish`; delete needs `artifacts:admin`.
 4. Respect `/usage` quotas.

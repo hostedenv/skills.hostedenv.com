@@ -22,8 +22,9 @@ Success responses return the JSON body directly. Errors:
 | Field | Notes |
 |-------|--------|
 | `id` | UUID |
-| `ownerUserId` | Set for personal; null for org |
-| `organizationId` | Set for org; null for personal |
+| `ownerUserId` | Always set (creator / owner user) |
+| `organizationId` | Optional org scope; null = personal |
+| `teamId` | Optional team scope; requires `organizationId` |
 | `createdByUserId` | Always set (audit) |
 | `name`, `slug`, `description` | |
 | `kind`, `status`, `visibility` | enums above |
@@ -49,9 +50,9 @@ Success responses return the JSON body directly. Errors:
 | `GET` | `/artifacts` | List mine. Query: `q`, `kind`, `status`, `visibility` |
 | `POST` | `/artifacts` | Create personal |
 | `GET` | `/artifacts/usage` | `{ artifactCount, storageBytes, quotas }` |
-| `GET` | `/artifacts/:artifactId` | Get if owner |
-| `PATCH` | `/artifacts/:artifactId` | Update if owner |
-| `DELETE` | `/artifacts/:artifactId` | Delete if owner |
+| `GET` | `/artifacts/:artifactId` | Get if authorized |
+| `PATCH` | `/artifacts/:artifactId` | Update if authorized |
+| `DELETE` | `/artifacts/:artifactId` | Delete if authorized |
 | `GET` | `/artifacts/:artifactId/versions` | List versions |
 
 ### Create body
@@ -62,7 +63,8 @@ Success responses return the JSON body directly. Errors:
   "slug": "optional-kebab",
   "description": "optional",
   "kind": "file",
-  "tags": ["optional"]
+  "tags": ["optional"],
+  "teamId": "optional (org endpoint only)"
 }
 ```
 
@@ -77,13 +79,18 @@ Defaults on create: `status=draft`, `visibility=private`, version `1` with empty
   "description": "…",
   "status": "published",
   "visibility": "unlisted",
-  "tags": ["…"]
+  "tags": ["…"],
+  "teamId": "… or null"
 }
 ```
 
 ## Organization endpoints
 
 Same shapes under `/organizations/:orgId/artifacts` (+ `/usage`, `/:artifactId`).
+
+| Query | Notes |
+|-------|--------|
+| `teamId` | Filter by team; `none` / empty = org-wide (no team) |
 
 | Action | Required scope |
 |--------|----------------|
@@ -111,4 +118,3 @@ Returns a **subset** of fields when `visibility` is `unlisted` or `public` and n
 
 - No upload / presign / CDN delivery yet (`storageKey` often null).
 - No user↔user ACL; sharing is owner + link visibility only.
-- Teams do not own artifacts in v1 (org-wide or personal only).
