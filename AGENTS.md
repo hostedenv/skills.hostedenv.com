@@ -1,30 +1,24 @@
 # Authoring Hostedenv skill templates
 
-This repository holds **canonical SKILL.md templates**. They are configured into
-customer orgs with:
+Configure the Artifacts template into an org with:
 
 ```bash
-hostedenv skill configure <template>
+hostedenv artifacts configure
 ```
 
-That command:
+That upserts:
 
-1. Upserts an organization **Artifact** (`skill-<name>`)
-2. Upserts an organization **Skill** (AI Registry) with `content` from `SKILL.md`
+1. Organization **Artifact** `skill-hostedenv-artifacts`
+2. Organization **Skill** `hostedenv-artifacts` (AI Registry body from `SKILL.md`)
 
-Keep this distinct from Cursor/`npx skills` personal installs — Hostedenv’s
-source of truth for tenants is the Skills feature + Artifacts.
+`hostedenv skill` is separate — generic AI Registry management, not catalog install.
 
 ## Layout
 
 ```text
 skills/<skill-name>/SKILL.md
-skills/<skill-name>/reference/   # optional
+skills/<skill-name>/reference/
 ```
 
-## Conventions
-
-- Frontmatter `name` matches folder / CLI template id (`hostedenv-artifacts`).
-- Body after frontmatter becomes Skill `content` in the AI Registry.
-- When adding a template, also register it in the CLI catalog:
-  `cli.hostedenv.com/internal/skills/catalog.go`.
+When changing the Artifacts template metadata (slug/scopes), keep
+`cli.hostedenv.com/internal/skills/catalog.go` (`Artifacts()`) in sync.

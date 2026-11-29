@@ -1,28 +1,23 @@
 # skills.hostedenv.com
 
-Canonical **SKILL.md** catalog for Hostedenv — source templates that get
-configured into a customer organization through the **Skills** feature, backed
-by the **Artifacts** resource.
+Canonical **SKILL.md** catalog for Hostedenv — source templates configured into
+a customer organization through **Artifacts** (and mirrored as an AI Registry Skill).
 
-> This is **not** a replacement for the in-product Skills UI/API, and it is
-> **not** installed via `npx skills` for Hostedenv control-plane use. Use the
-> Hostedenv CLI to configure templates into your org.
-
-## Configure into an organization
+## Configure Artifacts into an organization
 
 ```bash
 hostedenv login
 hostedenv org use acme
+hostedenv artifacts configure
+# optional: publish the package artifact as unlisted
+hostedenv artifacts configure --publish
 
-# Creates/updates:
-#   Artifact  skill-hostedenv-artifacts  (org-owned package)
-#   Skill     hostedenv-artifacts        (AI Registry, content from this repo)
-hostedenv skill configure artifacts
-hostedenv skill get hostedenv-artifacts
 hostedenv artifact get skill-hostedenv-artifacts
+hostedenv skill get hostedenv-artifacts
 ```
 
-Agents and humans then use the org Skill (and Artifacts API) under that tenant.
+`hostedenv skill …` remains generic AI Registry CRUD; Artifacts setup is always
+under `hostedenv artifacts configure`.
 
 ## Catalog
 
@@ -39,14 +34,13 @@ skills/
     reference/api.md
 ```
 
-See [AGENTS.md](./AGENTS.md) for authoring conventions.
+See [AGENTS.md](./AGENTS.md).
 
 ## Related
 
 - Product Artifacts: [hostedenv.com/artifacts](https://hostedenv.com/artifacts)
 - Product Skills: [hostedenv.com/ai/skills](https://hostedenv.com/ai/skills)
 - CLI: [hostedenv/cli.hostedenv.com](https://github.com/hostedenv/cli.hostedenv.com)
-- Control plane: [hostedenv/hostedenv.com](https://github.com/hostedenv/hostedenv.com)
 
 ## License
 

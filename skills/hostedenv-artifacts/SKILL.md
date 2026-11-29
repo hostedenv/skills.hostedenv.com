@@ -16,14 +16,20 @@ metadata:
 
 Manage **Hostedenv Artifacts** — first-class shareable objects with ownership that is either **personal** (user) or **organization** (XOR), never both.
 
-This skill is configured into an organization via the Hostedenv **Skills** feature, backed by an **Artifact** package (`hostedenv skill configure artifacts`).
+This skill is configured into an organization with:
+
+```bash
+hostedenv artifacts configure
+```
+
+That creates the org **Artifact** package and the AI Registry **Skill**.
 
 ## Prerequisites
 
 ```bash
 hostedenv login
 hostedenv org use <org>
-hostedenv skill configure artifacts
+hostedenv artifacts configure
 ```
 
 Auth for API calls: Bearer token from the Hostedenv session (`hostedenv login` → `~/.config/hostedenv/credentials.json`) or `HOSTEDENV_TOKEN`. Never print or commit tokens.
