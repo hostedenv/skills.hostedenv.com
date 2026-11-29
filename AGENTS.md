@@ -22,11 +22,15 @@ skills/<skill-name>/SKILL.md
 skills/<skill-name>/reference/
 ```
 
-When changing the Artifacts template metadata (slug/scopes), keep
-`cli.hostedenv.com/internal/skills/catalog.go` (`Artifacts()`) in sync.
+When changing Artifacts template metadata (name, slugs, scopes, version,
+`ContentURL`), bump the skill `metadata.version` and keep the Hostedenv CLI
+catalog template in sync (maintainers only — that source lives outside this
+public repo).
 
 ## Public catalog rules
 
 - No secrets, tokens, internal URLs, or private infra details.
+- Do not link or name private Hostedenv repositories.
 - Document only the public Hostedenv HTTP API (`https://hostedenv.com/api`).
-- Prefer product docs links over private GitHub repositories.
+- Prefer product docs: [hostedenv.com/cli](https://hostedenv.com/cli),
+  [hostedenv.com/artifacts](https://hostedenv.com/artifacts).
