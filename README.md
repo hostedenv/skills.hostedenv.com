@@ -30,13 +30,13 @@ Browse the ecosystem at [skills.sh](https://skills.sh/).
 
 | Skill | Description |
 |-------|-------------|
-| [`hostedenv-artifacts`](./skills/hostedenv-artifacts/) | Manage Hostedenv Artifacts via the control-plane API |
+| [`hostedenv-frames`](./skills/hostedenv-frames/) | Manage Hostedenv Frames via the control-plane API |
 
 ## Layout
 
 ```text
 skills/
-  hostedenv-artifacts/
+  hostedenv-frames/
     SKILL.md
     reference/api.md
 ```
@@ -45,7 +45,7 @@ See [AGENTS.md](./AGENTS.md).
 
 ## Related
 
-- Product Artifacts: [hostedenv.com/artifacts](https://hostedenv.com/artifacts)
+- Product Frames: [hostedenv.com/frames](https://hostedenv.com/frames)
 - Product Skills: [hostedenv.com/ai/skills](https://hostedenv.com/ai/skills)
 - CLI docs: [hostedenv.com/cli](https://hostedenv.com/cli)
 

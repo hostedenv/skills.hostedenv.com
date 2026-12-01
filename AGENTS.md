@@ -24,5 +24,5 @@ agents can follow. Keep `reference/` for API tables and longer details.
 - Do not link or name private Hostedenv repositories.
 - Document only the public Hostedenv HTTP API (`https://hostedenv.com/api`).
 - Prefer product docs: [hostedenv.com/cli](https://hostedenv.com/cli),
-  [hostedenv.com/artifacts](https://hostedenv.com/artifacts).
+  [hostedenv.com/frames](https://hostedenv.com/frames).
 - Auth examples use `HOSTEDENV_TOKEN` / Bearer — never real credentials.
