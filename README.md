@@ -30,23 +30,26 @@ Browse the ecosystem at [skills.sh](https://skills.sh/).
 
 | Skill | Description |
 |-------|-------------|
-| [`hostedenv-frames`](./skills/hostedenv-frames/) | Manage Hostedenv Frames via the control-plane API |
+| [`frames`](./skills/frames/) | Manage **Frames** — an independent Hostedenv product for typed, versioned agent/human objects (OAuth via `https://hostedenv.com`) |
 
 ## Layout
 
 ```text
 skills/
-  hostedenv-frames/
+  frames/
     SKILL.md
-    reference/api.md
+    reference/
+      auth.md
+      api.md
 ```
 
 See [AGENTS.md](./AGENTS.md).
 
 ## Related
 
-- Product Frames: [hostedenv.com/frames](https://hostedenv.com/frames)
-- Product Skills: [hostedenv.com/ai/skills](https://hostedenv.com/ai/skills)
+- Frames product: [hostedenv.com/products/frames](https://hostedenv.com/products/frames)
+- Frames library: [hostedenv.com/frames](https://hostedenv.com/frames)
+- Platform: [hostedenv.com](https://hostedenv.com)
 - CLI docs: [hostedenv.com/cli](https://hostedenv.com/cli)
 
 ## License
