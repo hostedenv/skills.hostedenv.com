@@ -3,11 +3,23 @@
 Base: `https://hostedenv.com/api`  
 Auth: `Authorization: Bearer <token>` (except public GET)
 
-Success responses return the JSON body directly. Errors:
+Success responses return the JSON body directly. Errors use
+[RFC 9457 Problem Details](https://www.rfc-editor.org/rfc/rfc9457)
+(`Content-Type: application/problem+json`):
 
 ```json
-{ "error": { "code": "FORBIDDEN", "message": "…" } }
+{
+  "type": "https://hostedenv.com/problems/forbidden",
+  "title": "Forbidden",
+  "status": 403,
+  "detail": "…",
+  "code": "forbidden",
+  "instance": "/api/frames",
+  "requestId": "…"
+}
 ```
+
+Validation failures may include `errors[]` with `{ field?, code, detail }`.
 
 Authenticate first — see [`auth.md`](./auth.md). Use the shared agent/MCP
 Hostedenv auth (`/auth/sign-in`, `/auth/sign-up`, `/api/auth/oauth/*`,
